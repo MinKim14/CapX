@@ -89,15 +89,6 @@ Training and evaluation need only the first four. `sensor_memory/` needs NumPy a
 does not use PyTorch. The demo needs nothing but a web browser. No custom compilation and
 no external geometry or capsule library is required anywhere.
 
-### Operating systems and versions tested
-
-| OS | Hardware | Python | PyTorch | Accelerator |
-|---|---|---|---|---|
-| macOS 26.6 | Apple M5 Pro, 24 GB | 3.9.6 | 2.8.0 | MPS |
-
-The code is OS-independent and uses no platform-specific calls; `DEVICE = "auto"` in
-`config.py` selects CUDA, MPS or CPU automatically.
-
 ### Non-standard hardware
 
 Recording new data requires the custom hardware described in the paper: the flocculated

@@ -1,0 +1,11 @@
+name,term,scale,nrmse,matched_to,ref_full_hysteresis_acc_%
+O_over__m0.20,"overshoot only (A1,A2 scaled; kappa=0)",0.269447478194061,0.1541106417247325,D_dose__d0.20,69.3
+O_over__m0.50,"overshoot only (A1,A2 scaled; kappa=0)",0.6736186954851525,0.3852766043118312,D_dose__d0.50,53.7
+O_over__m0.85,"overshoot only (A1,A2 scaled; kappa=0)",1.1451517823247594,0.6549702273301131,D_dose__d0.85,44.0
+O_over__m1.00,"overshoot only (A1,A2 scaled; kappa=0)",1.347237390970305,0.7705532086236624,D_dose__d1.00,41.3
+O_over__m1.30,"overshoot only (A1,A2 scaled; kappa=0)",1.7514086082613969,1.0017191712107614,D_dose__d1.30,34.6
+K_rec__m0.20,recovery only (kappa scaled; A1=A2=0),0.3217336782066752,0.1541106417247325,D_dose__d0.20,69.3
+K_rec__m0.50,recovery only (kappa scaled; A1=A2=0),0.8043341955166879,0.3852766043118312,D_dose__d0.50,53.7
+K_rec__m0.85,recovery only (kappa scaled; A1=A2=0),1.36736813237837,0.6549702273301132,D_dose__d0.85,44.0
+K_rec__m1.00,recovery only (kappa scaled; A1=A2=0),1.608668391033376,0.7705532086236624,D_dose__d1.00,41.3
+K_rec__m1.30,recovery only (kappa scaled; A1=A2=0),2.0912689083433893,1.0017191712107614,D_dose__d1.30,34.6

@@ -1,0 +1,15 @@
+# train and evaluate
+torch>=2.1
+lightning>=2.1
+numpy>=1.24
+
+# data collection and live prediction only
+pyserial>=3.5
+opencv-python>=4.8
+mediapipe>=0.10
+keyboard>=0.13
+
+# optional
+# numba>=0.56        # sensor_memory/: ~100x faster forward pass, identical results
+# PyQt6>=6.5         # collect.py --gui
+# pyqtgraph>=0.13    # collect.py --gui

@@ -1,0 +1,137 @@
+<div class="wrap">
+<header>
+  <p class="eyebrow">Synthetic distortion &middot; FLSF recording &middot; CNT-calibrated operator</p>
+  <h1>What sensor memory does to the signal</h1>
+  <p class="lede">The operator runs live in this page. Drag the dose and watch what the memory of a
+  percolating composite does to a signal an ideal, memoryless sensor would have produced &mdash;
+  then switch to the real glove recording the accuracies were measured on.</p>
+</header>
+
+<section class="panel controls">
+  <div class="ctl-grid">
+    <div>
+      <div class="ctl-head"><b>Dose &mdash; memory amplitude</b><span class="val" id="doseVal">1.00&times;</span></div>
+      <input type="range" id="dose" min="0" max="1.3" step="0.01" value="1" aria-label="Dose">
+      <div class="ticks"><span>0 &middot; none</span><span>0.5</span><span>1.0 &middot; calibrated</span><span>1.3</span></div>
+    </div>
+    <div>
+      <div class="ctl-head"><b>Terms</b></div>
+      <div class="seg" role="group" id="mech">
+        <button type="button" data-m="full" aria-pressed="true">Full hysteresis</button>
+        <button type="button" data-m="overshoot" aria-pressed="false">Overshoot</button>
+        <button type="button" data-m="recovery" aria-pressed="false">Recovery</button>
+      </div>
+    </div>
+    <div>
+      <div class="ctl-head"><b>Timescale shift</b><span class="val" id="shiftVal">0.0 dec</span></div>
+      <input type="range" id="shift" min="-2" max="1" step="0.5" value="0" aria-label="Timescale shift">
+      <div class="ticks"><span>&minus;2 faster</span><span>&minus;1</span><span>0 &middot; CNT</span><span>+1 slower</span></div>
+    </div>
+    <div>
+      <div class="ctl-head"><b>Signal</b></div>
+      <div class="seg" role="group" id="mode">
+        <button type="button" data-s="ideal" aria-pressed="true">Ideal cycles</button>
+        <button type="button" data-s="real" aria-pressed="false">Real recording</button>
+      </div>
+      <div id="chanWrap" hidden>
+        <div class="seg" role="group" id="chan" style="margin-top:8px">
+          <button type="button" data-c="0" aria-pressed="true">ch0</button>
+          <button type="button" data-c="1" aria-pressed="false">ch1</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tiles">
+  <div class="tile" id="tile0"><div class="k" id="tk0">&mdash;</div><div class="v" id="tv0">&mdash;</div><div class="n" id="tn0"></div></div>
+  <div class="tile" id="tile1"><div class="k" id="tk1">&mdash;</div><div class="v" id="tv1">&mdash;</div><div class="n" id="tn1"></div></div>
+  <div class="tile" id="tile2"><div class="k" id="tk2">&mdash;</div><div class="v" id="tv2">&mdash;</div><div class="n" id="tn2"></div></div>
+  <div class="tile" id="tile3"><div class="k">Measured accuracy</div><div class="v" id="tv3">&mdash;</div><div class="n" id="tn3">held-out</div></div>
+</div>
+
+<figure>
+  <figcaption>
+    <span class="t">Sensor reading, <span class="mono">ln(R/R<sub>0</sub>)</span></span>
+    <span class="s" id="winLabel">&mdash;</span>
+  </figcaption>
+  <canvas id="main" height="330"></canvas>
+  <div class="legend">
+    <span><i class="swatch" style="background:var(--clean)"></i>memoryless sensor</span>
+    <span><i class="swatch" style="background:var(--accent)"></i>with injected memory</span>
+    <span><i class="swatch box" style="background:var(--band)"></i>gesture</span>
+    <span class="onlyIdeal"><i class="swatch" style="background:var(--rec)"></i>left over when the next gesture starts</span>
+  </div>
+  <p class="hint onlyIdeal">Three identical bend&ndash;hold&ndash;release gestures. The memoryless
+  trace repeats exactly; the distorted one does not, and the distance between the first gesture and
+  the third is the whole argument.</p>
+  <p class="hint onlyReal" hidden>Drag the strip below to move the window; scroll on the plot to
+  zoom.</p>
+</figure>
+
+<figure id="scrubFig" hidden>
+  <figcaption>
+    <span class="t">Whole record &mdash; drag to move the window</span>
+    <span class="s">enrolment &middot; 52 s gap &middot; task session</span>
+  </figcaption>
+  <canvas id="scrub" class="scrub" height="74"></canvas>
+</figure>
+
+<figure>
+  <figcaption>
+    <span class="t">What each term adds</span>
+    <span class="s">same window, contributions to <span class="mono">ln(R/R<sub>0</sub>)</span></span>
+  </figcaption>
+  <canvas id="terms" height="180"></canvas>
+  <div class="legend">
+    <span><i class="swatch" style="background:var(--fast)"></i>overshoot, fast band (1.4 ms &ndash; 17 s)</span>
+    <span><i class="swatch" style="background:var(--slow)"></i>overshoot, slow band (17 s &ndash; 88 h)</span>
+    <span><i class="swatch" style="background:var(--rec)"></i>recovery deficit (23 ms &ndash; 16 min)</span>
+  </div>
+</figure>
+
+<div class="two">
+  <figure>
+    <figcaption>
+      <span class="t">What it costs</span>
+      <span class="s">held-out accuracy, measured conditions</span>
+    </figcaption>
+    <canvas id="acc" height="250"></canvas>
+  </figure>
+  <div class="notes panel" style="padding:15px 16px">
+    <p><b>Overshoot</b> builds while the finger bends and relaxes while it is held. It lives and
+    dies inside one movement, so the shape of each gesture survives it.</p>
+    <p><b>Recovery deficit</b> is the resistance that fails to return when the finger is released.
+    It is still there when the next movement starts &mdash; and because &kappa;&nbsp;&gt;&nbsp;1 the
+    reading <em>rises</em> on release, so an unloading gesture reads like a loading one.</p>
+    <p>At equal distortion that difference is worth tens of points. Set the dose low and switch
+    between the two terms: overshoot is indistinguishable from the clean recording where the
+    recovery deficit has already taken a fifth of the accuracy.</p>
+    <p>Watch the range gain while you do it. Overshoot stretches the signal furthest &mdash;
+    2.3&times; at the calibrated dose against 1.3&times; for the recovery deficit &mdash; and still
+    costs the least. How much a distortion moves the waveform is not what decides the outcome.</p>
+  </div>
+</div>
+
+<footer>
+  <p><b>Ideal cycles</b> are synthesized here: three identical bend&ndash;hold&ndash;release
+  gestures at 32&nbsp;Hz with a peak strain of 10&nbsp;%, no noise and no quantization, so the
+  operator's effect is the only thing that separates one gesture from the next. <b>Real
+  recording</b> is the measured two-channel glove session &mdash; 88&nbsp;s enrolment, 52&nbsp;s
+  gap, 244&nbsp;s task with 160 labelled gestures &mdash; that every accuracy on this page was
+  measured on.</p>
+  <p>Each term is scaled so that all three carry the same distortion magnitude on the real
+  recording, which is the comparison the sweep was built for: at dose&nbsp;1 that is
+  nRMSE&nbsp;0.77 whichever terms are switched on. The operator, its 40-state relaxation bank and
+  the acquisition round trip run in this page in JavaScript, reproducing the Python implementation
+  to 1&times;10<sup>&minus;14</sup> relative. Dose&nbsp;0 returns the original integer codes
+  exactly.</p>
+  <p>Accuracy points are measured runs of the recognition pipeline at the conditions written to
+  disk, not a model &mdash; they appear only where the current setting matches one that was run
+  (timescale shift 0). Bars are absent because each condition was trained once; seed replicates
+  are pending.</p>
+  <p>Gesture labels are shown by class id, taken from the key pressed during recording
+  (<code>10 left &middot; 12 grasp &middot; 13 right &middot; 16 click &middot; 28 down &middot; 32 up &middot; 33 zoom-out &middot; 35 zoom-in</code>).
+  They are shown for orientation only and are not used in any calculation here.</p>
+</footer>
+</div>

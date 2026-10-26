@@ -1,0 +1,24 @@
+series,condition,nrmse,batch,accuracy_mean,accuracy_sd,n_epochs,accuracy_sem
+drift only,D_dose__d0.00,0.0,batch1,75.5325,6.0001,20,1.3417
+drift only,R_drift__m0.20,0.1625,batch1,74.5475,5.7255,20,1.2803
+drift only,R_drift__m0.50,0.4064,batch1,70.238,6.4103,20,1.4334
+drift only,R_drift__m0.85,0.6908,batch1,53.569,9.4995,20,2.1241
+drift only,R_drift__m1.30,1.0565,batch1,41.8125,8.525,20,1.9062
+full hysteresis,D_dose__d0.00,0.0,batch1,75.5325,6.0001,20,1.3417
+full hysteresis,D_dose__d0.20,0.1541,batch1,69.2855,7.3941,20,1.6534
+full hysteresis,D_dose__d0.50,0.3853,batch1,53.713,6.6465,20,1.4862
+full hysteresis,D_dose__d0.85,0.655,batch1,43.9815,7.1695,20,1.6031
+full hysteresis,D_dose__d1.00,0.7706,batch1,41.336,6.0233,20,1.3468
+full hysteresis,D_dose__d1.30,1.0017,batch1,34.65,5.4702,20,1.2232
+overshoot only,baseline_caps4,0.0,batch2,74.626,7.0853,20,1.5843
+overshoot only,O_over__m0.20,0.1541,batch2,75.7475,7.6902,20,1.7196
+overshoot only,O_over__m0.50,0.3853,batch2,71.94,5.981,20,1.3374
+overshoot only,O_over__m0.85,0.655,batch2,63.5125,4.9707,20,1.1115
+overshoot only,O_over__m1.00,0.7706,batch2,64.111,5.5304,20,1.2366
+overshoot only,O_over__m1.30,1.0017,batch2,59.5465,4.5703,20,1.0219
+recovery only,baseline_caps4,0.0,batch2,74.626,7.0853,20,1.5843
+recovery only,K_rec__m0.20,0.1541,batch2,61.192,7.8894,20,1.7641
+recovery only,K_rec__m0.50,0.3853,batch2,17.289,3.0879,20,0.6905
+recovery only,K_rec__m0.85,0.655,batch2,7.3375,2.9986,20,0.6705
+recovery only,K_rec__m1.00,0.7706,batch2,6.7895,3.3433,20,0.7476
+recovery only,K_rec__m1.30,1.0017,batch2,5.103,3.1337,20,0.7007
